@@ -117,12 +117,22 @@ int main(int argc, char* argv[])
 }
 #+end_src
 
-- Analyze the above output using =python3 /path/to/mpisee-through.py -i /path/to/mpisee_profile.db=
+- Analyze the above output using =python3 /path/to/mpisee-through.py -i /path/to/mpisee_profile.db=. This query accumulates the bytes sent by all processes in the last column (Total Volume)
 #+begin_src bash
 Comm Name      Processes      Comm Size   MPI Operation         Min Buffer  Max Buffer  Calls       Max Time(s)  Avg Time(s)  Total Volume(Bytes)
 a0.1           [0,1,...,5]    6           Neighbor_alltoallv    0           128         1           0.002        0.002        280
 #+end_src
 
+- To see the bytes of each processes use =-a=
+#+begin_src
+Comm Name      Processes                Comm Size   Rank      MPI Operation       Min Buffer  Max Buffer  Calls       Time(s)      Volume(Bytes)  
+a0.1           [0,1,...,5]              6           5         Neighbor_alltoallv  0           128         1           0.002        40
+a0.1           [0,1,...,5]              6           4         Neighbor_alltoallv  0           128         1           0.002        60
+a0.1           [0,1,...,5]              6           2         Neighbor_alltoallv  0           128         1           0.002        40
+a0.1           [0,1,...,5]              6           1         Neighbor_alltoallv  0           128         1           0.002        60
+a0.1           [0,1,...,5]              6           0         Neighbor_alltoallv  0           128         1           0.001        40
+a0.1           [0,1,...,5]              6           3         Neighbor_alltoallv  0           128         1           0.001        40
+#+end_src
 
 ** MPI_Sendrecv implementation
 Replace the call to MPI_Neighbor_alltoallv with the following:
