@@ -28,9 +28,9 @@
 * Example analysis using
 Create a Cartesian communicator with six MPI processes arranged as follows:
 
-| 3 | 4 | 5 | 
+| 3 | 4 | 5 |             <-- Row 1 (coords[0] = 1)
 |---|---|---|
-| 0 | 1 | 2 | 
+| 0 | 1 | 2 |             <-- Row 0 (coords[0] = 0)
  
 Each process sends five integers to each of its neighbors. We use two implementations to perform this communication: MPI_Neighbor_alltoallv and MPI_Sendrecv.
 
