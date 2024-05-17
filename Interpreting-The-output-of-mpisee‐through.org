@@ -162,7 +162,7 @@ Replace the call to MPI_Neighbor_alltoallv with the following:
     }
 #+end_src
 
-- Using the default query we get the following output
+*** Default query for analysis
 #+begin_src
 Comm Name   Processes           Comm Size   MPI Operation       Min Buffer  Max Buffer  Calls       Max Time(s)  Avg Time(s)  Total Volume(Bytes)
 a0.1        [0,1,...,5]         6           Sendrecv            0           128         12          0.000098     0.000088     280
@@ -170,7 +170,7 @@ a0.1        [0,1,...,5]         6           Sendrecv            0           128 
 
 Compared to the output with MPI_Neighbor_alltoallv, here we have 12 calls since every process calls MPI_Sendrecv twice. Notice that the calls were not accumulated in the case of MPI_Neighbor_alltoallv because it is a collective call. The total volume is the same. 
 
-- Per-process analysis
+*** Per-process analysis
 #+begin_src
 Comm Name   Processes           Comm Size   Rank      MPI Operation       Min Buffer  Max Buffer  Calls       Time(s)      Volume(Bytes)  
 a0.1        [0,1,...,5]         6           0         Sendrecv            0           128         2           0.000098     40
