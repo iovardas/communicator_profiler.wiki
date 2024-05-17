@@ -119,8 +119,8 @@ int main(int argc, char* argv[])
 
 - After profiling the above we can analyze the output with the default query: =python3 /path/to/mpisee-through.py -i /path/to/mpisee_profile.db=. This accumulates the bytes sent by all processes in the last column (Total Volume)
 #+begin_src
-Comm Name      Processes           Comm Size   MPI Operation       Min Buffer  Max Buffer  Calls       Max Time(s)  Avg Time(s)  Total Volume(Bytes)
-a0.1           [0,1,...,5]         6           Neighbor_alltoallv  0           128         1           0.002        0.002        280
+Comm Name   Processes           Comm Size   MPI Operation       Min Buffer  Max Buffer  Calls       Max Time(s)  Avg Time(s)  Total Volume(Bytes)
+a0.1        [0,1,...,5]         6           Neighbor_alltoallv  0           128         1           0.002        0.002        280
 #+end_src
 The above shows that in the communicator named a0.1 which is the cartesian communicator of size 6, processes 0-5 performed 1 MPI_Neighbor_alltoallv with buffer sizes between 0-128. The total amount of bytes sent by all processes is 280 and the Maximum and Average Time for these processes to complete the call is 0.002 seconds.
 
