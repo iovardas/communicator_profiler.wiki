@@ -29,7 +29,7 @@ In this example
 * Example analysis using a 2D stencil communication pattern
 Create a Cartesian communicator with six MPI processes arranged as follows:
 
-| Col 0 | Col 1 | Col 2 | 
+| Col 0 | Col 1 | Col 2 |             <-- Columns coords[1]
 | 3     | 4     | 5     |             <-- Row 1 (coords[0] = 1)
 | 0     | 1     | 2     |             <-- Row 0 (coords[0] = 0)
  
