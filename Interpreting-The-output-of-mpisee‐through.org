@@ -35,9 +35,9 @@ Create a Cartesian communicator with six MPI processes arranged as follows:
 | 3     | 4     | 5     |             <-- Row 1 (coords[0] = 1)
 | 0     | 1     | 2     |             <-- Row 0 (coords[0] = 0)
  
-Each process sends five integers to each of its neighbors. We use two implementations to perform this communication: MPI_Neighbor_alltoallv and MPI_Sendrecv.
+Each process sends five integers to each of its neighbors. We use two implementations to perform this communication: =MPI_Neighbor_alltoallv= and =MPI_Sendrecv=.
 
-** MPI_Neighbor_alltoallv implementation
+** =MPI_Neighbor_alltoallv= implementation
 #+begin_src c
 int main(int argc, char* argv[])
 {
@@ -146,7 +146,7 @@ a0.1        [0,1,...,5]         6           4         Neighbor_alltoallv  0     
 a0.1        [0,1,...,5]         6           1         Neighbor_alltoallv  0           128         1           0.001502     60
 #+end_src
 
-** MPI_Sendrecv implementation
+** =MPI_Sendrecv= implementation
 Replace the call to MPI_Neighbor_alltoallv with the following:
 #+begin_src c
     for ( i=0; i<ndims; ++i ){
@@ -169,7 +169,7 @@ Comm Name   Processes           Comm Size   MPI Operation       Min Buffer  Max 
 a0.1        [0,1,...,5]         6           Sendrecv            0           128         12          0.000098     0.000088     280
 #+end_src
 
-Compared to the output with MPI_Neighbor_alltoallv, here we have 12 calls since every process calls MPI_Sendrecv twice. Notice that the calls were not accumulated in the case of MPI_Neighbor_alltoallv because it is a collective call. The total volume is the same.
+Compared to the output with MPI_Neighbor_alltoallv, here we have 12 calls since every process calls MPI_Sendrecv twice. Notice that the calls were not accumulated in the case of MPI_Neighbor_alltoallv because it is a collective call. The total volume is the same. 
 
 - Per-process analysis
 #+begin_src
@@ -182,5 +182,5 @@ a0.1        [0,1,...,5]         6           5         Sendrecv            0     
 a0.1        [0,1,...,5]         6           1         Sendrecv            0           128         2           0.000080     60
 #+end_src
 
-We now see that each process calls MPI_Sendrecv twice and the corresponding volume.
+We now see that each process calls MPI_Sendrecv twice and the corresponding volume. Notice that the time spent in =MPI_Sendrecv= is less than the =MPI_Neighbor_alltoallv=.
 
