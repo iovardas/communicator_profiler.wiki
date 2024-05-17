@@ -134,7 +134,7 @@ a0.1        [0,1,...,5]         6           1         Neighbor_alltoallv  0     
 a0.1        [0,1,...,5]         6           0         Neighbor_alltoallv  0           128         1           0.001        40
 a0.1        [0,1,...,5]         6           3         Neighbor_alltoallv  0           128         1           0.001        40
 #+end_src
-This output now shows the bytes sent by each process when calling MPI_Neighbor_alltoallv. The sum of the Total Volume column is 280 as we saw in the previous output.
+This output now shows the bytes sent by each process when calling MPI_Neighbor_alltoallv. The sum of the Volume column is 280, which is equal to the Total Volume column in the previous output.
 
 - To see the data for specific MPI ranks e.g., Ranks 1 and 4 use: =-a -r 1,4=
 #+begin_src
