@@ -1,1 +1,1 @@
-Welcome the mpisee wiki!
+Welcome to the mpisee wiki!
