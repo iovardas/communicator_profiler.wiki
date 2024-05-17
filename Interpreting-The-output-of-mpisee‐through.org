@@ -138,8 +138,8 @@ a0.1        [0,1,...,5]         6           3         Neighbor_alltoallv  0     
 #+end_src
 This output shows the bytes sent by each process when calling MPI_Neighbor_alltoallv. Processes that are on the corners of the grid (MPI ranks 0,2,3,5) have only two neighbors, and they send 5 integers to each of them; 2*5*4=40. Whereas processes 1 and 3 have three neighbors; therefore, they send 60 bytes. The sum of the Volume column is 280, which is equal to the Total Volume column in the previous output.
 
-**** Analysis of specific MPI ranks e.g., Ranks 1 and 4
-Arguments used: =-a -r 1,4=
+**** Analysis of specific MPI ranks
+For example to analyze the data of ranks 1 and 4 use: =-a -r 1,4=
 #+begin_src
 Comm Name   Processes           Comm Size   Rank      MPI Operation       Min Buffer  Max Buffer  Calls       Time(s)      Volume(Bytes)  
 a0.1        [0,1,...,5]         6           4         Neighbor_alltoallv  0           128         1           0.001506     60
