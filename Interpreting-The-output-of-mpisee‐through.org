@@ -38,6 +38,11 @@ Each process sends five integers to each of its neighbors. We use two implementa
 
 ** =MPI_Neighbor_alltoallv= implementation
 #+begin_src c
+#include <mpi.h>
+#include <stdio.h>
+#include <stdlib.h>
+#define DIMS 2
+
 int main(int argc, char* argv[])
 {
     int rank, size, i,j, counts;
