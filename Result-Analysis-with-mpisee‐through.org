@@ -1,3 +1,4 @@
+In this example 
 * Essential mpisee-through commands
 - The default query displays all data in each communicator by summarizing across ranks:
   #+begin_src bash
@@ -25,9 +26,8 @@
   - Display data for MPI operations within a specific time range, e.g, from 0.02 to 0.8 seconds: ~-t 0.02:0.8~.
 - Use ~-h~ switch for a complete list of commands.
 
-* Example analysis using
+* Example analysis using a 2D stencil communication pattern
 Create a Cartesian communicator with six MPI processes arranged as follows:
-
 | 3 | 4 | 5 |             <-- Row 1 (coords[0] = 1)
 |---|---|---|
 | 0 | 1 | 2 |             <-- Row 0 (coords[0] = 0)
