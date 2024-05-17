@@ -126,21 +126,21 @@ The above shows that in the communicator named a0.1 which is the cartesian commu
 
 - To see per-process data use the above query with =-a=.
 #+begin_src
-Comm Name      Processes           Comm Size   Rank      MPI Operation       Min Buffer  Max Buffer  Calls       Time(s)      Volume(Bytes)  
-a0.1           [0,1,...,5]         6           5         Neighbor_alltoallv  0           128         1           0.002        40
-a0.1           [0,1,...,5]         6           4         Neighbor_alltoallv  0           128         1           0.002        60
-a0.1           [0,1,...,5]         6           2         Neighbor_alltoallv  0           128         1           0.002        40
-a0.1           [0,1,...,5]         6           1         Neighbor_alltoallv  0           128         1           0.002        60
-a0.1           [0,1,...,5]         6           0         Neighbor_alltoallv  0           128         1           0.001        40
-a0.1           [0,1,...,5]         6           3         Neighbor_alltoallv  0           128         1           0.001        40
+Comm Name   Processes           Comm Size   Rank      MPI Operation       Min Buffer  Max Buffer  Calls       Time(s)      Volume(Bytes)  
+a0.1        [0,1,...,5]         6           5         Neighbor_alltoallv  0           128         1           0.002        40
+a0.1        [0,1,...,5]         6           4         Neighbor_alltoallv  0           128         1           0.002        60
+a0.1        [0,1,...,5]         6           2         Neighbor_alltoallv  0           128         1           0.002        40
+a0.1        [0,1,...,5]         6           1         Neighbor_alltoallv  0           128         1           0.002        60
+a0.1        [0,1,...,5]         6           0         Neighbor_alltoallv  0           128         1           0.001        40
+a0.1        [0,1,...,5]         6           3         Neighbor_alltoallv  0           128         1           0.001        40
 #+end_src
 This output now shows the bytes sent by each process when calling MPI_Neighbor_alltoallv. The sum of the Total Volume column is 280 as we saw in the previous output.
 
 - To see the data for specific MPI ranks e.g., Ranks 1 and 4 use: =-a -r 1,4=
 #+begin_src
-Comm Name      Processes           Comm Size   Rank      MPI Operation       Min Buffer  Max Buffer  Calls       Time(s)      Volume(Bytes)  
-a0.1           [0,1,...,5]         6           4         Neighbor_alltoallv  0           128         1           0.002        60
-a0.1           [0,1,...,5]         6           1         Neighbor_alltoallv  0           128         1           0.002        60
+Comm Name   Processes           Comm Size   Rank      MPI Operation       Min Buffer  Max Buffer  Calls       Time(s)      Volume(Bytes)  
+a0.1        [0,1,...,5]         6           4         Neighbor_alltoallv  0           128         1           0.002        60
+a0.1        [0,1,...,5]         6           1         Neighbor_alltoallv  0           128         1           0.002        60
 #+end_src
 
 ** MPI_Sendrecv implementation
