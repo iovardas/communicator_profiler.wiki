@@ -1,1 +1,1 @@
-Welcome to the communicator_profiler wiki!
+Welcome to the =mpisee= wiki.
