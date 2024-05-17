@@ -1,4 +1,6 @@
-In this example 
+We demonstrate how to interpret the output of =mpisee-through=.
+In this example, we profile a 2D stencil communication pattern that is implemented in two ways.
+
 * Essential mpisee-through commands
 - The default query displays all data in each communicator by summarizing across ranks:
   #+begin_src bash
