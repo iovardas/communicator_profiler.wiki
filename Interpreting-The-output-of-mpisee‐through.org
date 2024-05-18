@@ -4,22 +4,22 @@ We profile a 2D stencil communication pattern that is implemented in two ways.
 * Essential mpisee-through commands
 - The default query displays all data in each communicator by summarizing across ranks:
   #+begin_src bash
-  python3 /path/to/mpisee-through.py -i /path/to/mpisee_profile.db
+  mpisee-through.py -i /path/to/mpisee_profile.db
   #+end_src
 
 - Display all data by separating ranks:
   #+begin_src bash
-  python3 /path/to/mpisee-through.py -i /path/to/mpisee_profile.db -a
+  mpisee-through.py -i /path/to/mpisee_profile.db -a
   #+end_src
 
 - Display data for collective MPI operations only:
   #+begin_src bash
-  python3 /path/to/mpisee-through.py -i /path/to/mpisee_profile.db -c
+  mpisee-through.py -i /path/to/mpisee_profile.db -c
   #+end_src
 
 - Display data for point-to-point MPI operations only:
   #+begin_src bash
-  python3 /path/to/mpisee-through.py -i /path/to/mpisee_profile.db -p
+  mpisee-through.py -i /path/to/mpisee_profile.db -p
   #+end_src
 
 - The following switches can be combined with the above options:
@@ -122,7 +122,7 @@ int main(int argc, char* argv[])
 #+end_src
 
 *** Default query for analysis
-To analyze the profile of the above code: =python3 /path/to/mpisee-through.py -i /path/to/mpisee_profile.db=. Which outputs the following:
+To analyze the profile of the above code: =mpisee-through.py -i /path/to/mpisee_profile.db=. Which outputs the following:
 #+begin_src
 Comm Name   Processes           Comm Size   MPI Operation       Min Buffer  Max Buffer  Calls       Max Time(s)  Avg Time(s)  Total Volume(Bytes)
 a0.1        [0,1,...,5]         6           Neighbor_alltoallv  0           128         1           0.001509     0.001500     280
@@ -130,7 +130,7 @@ a0.1        [0,1,...,5]         6           Neighbor_alltoallv  0           128 
 The above output shows that in the communicator named a0.1 which is the cartesian communicator of size 6. The processes participating in this communicator have MPI ranks 0-5 and they perform one MPI_Neighbor_alltoallv with buffer sizes between 0-128. This query accumulates the bytes sent by all processes in the last column (Total Volume). The total amount of bytes sent by all processes is 280. Finally we can see the maximum and average time among these processes to perform the collective.
 
 *** Per-process analysis
-=python3 /path/to/mpisee-through.py -i /path/to/mpisee_profile.db -a=:
+=mpisee-through.py -i /path/to/mpisee_profile.db -a=:
 #+begin_src
 Comm Name   Processes           Comm Size   Rank      MPI Operation       Min Buffer  Max Buffer  Calls       Time(s)      Volume(Bytes)  
 a0.1        [0,1,...,5]         6           5         Neighbor_alltoallv  0           128         1           0.001509     40
